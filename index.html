@@ -1,0 +1,1665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="110% Price Guarantee — Found a lower price? Get the difference back plus 10% more.">
+  <title data-i18n="page_title">110% Price Guarantee</title>
+  <link rel="icon" href="Assets/Favicon.png" type="image/png">
+  <style>
+    /* ============================================================
+       FONTS
+    ============================================================ */
+    @font-face {
+      font-family: 'HelveticaNowText';
+      src: url('Font/HelveticaNowText-Regular.woff2') format('woff2');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'HelveticaNowText';
+      src: url('Font/HelveticaNowText-Medium.woff2') format('woff2');
+      font-weight: 500;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    /* ============================================================
+       DESIGN TOKENS
+    ============================================================ */
+    :root {
+      --color-primary:   #613889;
+      --color-secondary: #4B286D;
+      --color-cta:       #2B8000;
+      --color-bg:        #FFFFFF;
+      --color-surface:   #FFFFFF;
+      --color-text:      #3D3D3D;
+      --color-muted:     #6B6B6B;
+      --color-border:    #E5DFF0;
+      --color-light:     #F7F4FB;
+
+      --radius:     15px;
+      --radius-btn: 21px;
+      --radius-sm:  8px;
+
+      --font:      'HelveticaNowText', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      --sz-base:   21px;
+      --sz-h1:     clamp(36px, 6vw, 63px);
+      --sz-h2:     clamp(28px, 4vw, 48px);
+      --sz-h3:     clamp(22px, 3vw, 36px);
+      --sz-h4:     clamp(18px, 2.5vw, 24px);
+      --sz-body:   clamp(15px, 1.8vw, 18px);
+      --sz-sm:     16px;
+      --sz-xs:     14px;
+
+      --shadow:    0 4px 24px rgba(75,40,109,0.12);
+      --shadow-lg: 0 12px 48px rgba(75,40,109,0.22);
+      --tr:        0.25s ease;
+      --max-w:     1180px;
+      --gutter:    clamp(20px, 5vw, 48px);
+    }
+
+    /* ============================================================
+       RESET & BASE
+    ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font);
+      font-size: var(--sz-base);
+      color: var(--color-text);
+      background: var(--color-bg);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+    img, svg { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button { cursor: pointer; font-family: var(--font); border: none; background: none; }
+    ul { list-style: none; }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px;
+      padding: 0; margin: -1px; overflow: hidden;
+      clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+    }
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 var(--gutter);
+    }
+    section { padding: 80px 0; }
+
+    /* ============================================================
+       SCROLL REVEAL
+    ============================================================ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.in { opacity: 1; transform: translateY(0); }
+    .d1 { transition-delay: 0.08s; }
+    .d2 { transition-delay: 0.16s; }
+    .d3 { transition-delay: 0.24s; }
+    .d4 { transition-delay: 0.32s; }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+
+    /* ============================================================
+       HEADER
+    ============================================================ */
+    #site-header {
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid transparent;
+      transition: border-color var(--tr), box-shadow var(--tr);
+    }
+    #site-header.scrolled {
+      border-color: var(--color-border);
+      box-shadow: var(--shadow);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+    }
+    .logo-link {
+      display: flex;
+      align-items: center;
+      outline-offset: 4px;
+    }
+    .logo-link:focus-visible { outline: 2px solid var(--color-primary); border-radius: 4px; }
+    .logo-link svg { height: 30px; width: auto; }
+
+    /* Language switcher */
+    .lang-nav { display: flex; align-items: center; }
+    .lang-switcher {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      background: var(--color-light);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-btn);
+      padding: 4px 6px;
+    }
+    .lang-btn {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--color-muted);
+      padding: 5px 12px;
+      border-radius: 16px;
+      transition: background var(--tr), color var(--tr);
+      min-height: 32px;
+    }
+    .lang-btn:hover { color: var(--color-primary); }
+    .lang-btn.active { background: var(--color-primary); color: #fff; }
+    .lang-btn:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+    .lang-div { color: var(--color-border); font-size: 12px; user-select: none; padding: 0 2px; }
+
+    /* ============================================================
+       HERO
+    ============================================================ */
+    #hero {
+      position: relative;
+      background: linear-gradient(135deg, #160826 0%, #2D1045 35%, #4B286D 70%, #613889 100%);
+      padding: 100px 0 80px;
+      overflow: hidden;
+      text-align: center;
+      color: #fff;
+    }
+    /* Decorative circles */
+    .hero-decor { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+    .hc {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.07);
+      background: rgba(255,255,255,0.025);
+    }
+    .hc1 { width: 420px; height: 420px; top: -120px; left: -100px; }
+    .hc2 { width: 280px; height: 280px; bottom: -70px; right: -60px; }
+    .hc3 { width: 180px; height: 180px; top: 15%; right: 12%; opacity: 0.6; }
+    .hc4 { width: 120px; height: 120px; bottom: 15%; left: 18%; opacity: 0.4; }
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(70px);
+      opacity: 0.18;
+    }
+    .orb1 { width: 380px; height: 380px; background: #9B59B6; top: -60px; left: -60px; }
+    .orb2 { width: 260px; height: 260px; background: #7D3C98; bottom: 0; right: 0; }
+
+    .hero-inner { position: relative; z-index: 1; }
+
+    /* Hero pill */
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.22);
+      border-radius: 999px;
+      padding: 6px 16px 6px 8px;
+      font-size: var(--sz-xs);
+      font-weight: 500;
+      margin-bottom: 28px;
+      backdrop-filter: blur(6px);
+    }
+    .pill-dot {
+      width: 22px; height: 22px;
+      border-radius: 50%;
+      background: var(--color-cta);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12px;
+      flex-shrink: 0;
+    }
+
+    /* Hero text */
+    .hero-h1 {
+      font-size: var(--sz-h1);
+      font-weight: 500;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+    .hero-h1 .accent { color: #C49FE0; }
+    .hero-sub {
+      font-size: clamp(28px, 4.5vw, 52px);
+      font-weight: 500;
+      color: #7FCC40;
+      margin-bottom: 20px;
+      line-height: 1.15;
+    }
+    .hero-body {
+      font-size: var(--sz-body);
+      opacity: 0.82;
+      max-width: 560px;
+      margin: 0 auto 36px;
+      line-height: 1.75;
+    }
+
+    /* Hero CTA */
+    .btn-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--color-cta);
+      color: #fff;
+      font-size: 17px;
+      font-weight: 500;
+      padding: 15px 38px;
+      border-radius: var(--radius-btn);
+      margin-bottom: 56px;
+      transition: transform var(--tr), box-shadow var(--tr);
+      min-height: 52px;
+    }
+    .btn-cta:hover {
+      transform: scale(1.04);
+      box-shadow: 0 8px 32px rgba(43,128,0,0.45);
+    }
+    .btn-cta:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+    /* Stat badges */
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      max-width: 660px;
+      margin: 0 auto;
+    }
+    .stat-card {
+      background: rgba(255,255,255,0.09);
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: var(--radius);
+      padding: 20px 14px;
+      backdrop-filter: blur(8px);
+      transition: background var(--tr);
+    }
+    .stat-card:hover { background: rgba(255,255,255,0.15); }
+    .stat-icon {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.14);
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 10px;
+    }
+    .stat-icon svg { width: 22px; height: 22px; }
+    .stat-val {
+      font-size: clamp(20px, 3vw, 28px);
+      font-weight: 500;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+    .stat-lbl {
+      font-size: 12px;
+      opacity: 0.7;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    /* ============================================================
+       SECTION HEADINGS
+    ============================================================ */
+    .section-head { text-align: center; margin-bottom: 52px; }
+    .section-head h2 {
+      font-size: var(--sz-h2);
+      font-weight: 500;
+      color: var(--color-secondary);
+      line-height: 1.2;
+      margin-bottom: 14px;
+    }
+    .section-head h2 .accent { color: var(--color-primary); }
+    .section-head p {
+      font-size: var(--sz-body);
+      color: var(--color-muted);
+      max-width: 540px;
+      margin: 0 auto;
+      line-height: 1.7;
+    }
+
+    /* ============================================================
+       HOW IT WORKS
+    ============================================================ */
+    #how-it-works { background: var(--color-bg); }
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 28px;
+    }
+    .step-card {
+      text-align: center;
+      padding: 40px 28px;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius);
+      background: var(--color-surface);
+      transition: box-shadow var(--tr), transform var(--tr);
+    }
+    .step-card:hover { box-shadow: var(--shadow); transform: translateY(-4px); }
+    .step-num {
+      width: 58px; height: 58px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 24px;
+      font-weight: 500;
+      color: #fff;
+      margin: 0 auto 22px;
+    }
+    .step-card:nth-child(1) .step-num { background: var(--color-secondary); }
+    .step-card:nth-child(2) .step-num { background: var(--color-primary); }
+    .step-card:nth-child(3) .step-num { background: var(--color-cta); }
+    .step-num.pulse { animation: stepPulse 0.55s ease; }
+    @keyframes stepPulse {
+      0%  { transform: scale(1); }
+      40% { transform: scale(1.18); }
+      70% { transform: scale(0.93); }
+      100%{ transform: scale(1); }
+    }
+    .step-card h3 {
+      font-size: var(--sz-h4);
+      font-weight: 500;
+      color: var(--color-secondary);
+      margin-bottom: 12px;
+    }
+    .step-card p {
+      font-size: var(--sz-sm);
+      color: var(--color-muted);
+      line-height: 1.7;
+    }
+
+    /* ============================================================
+       CLAIM SECTION
+    ============================================================ */
+    #claim { background: var(--color-light); }
+    .claim-box {
+      background: var(--color-surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: clamp(28px, 5vw, 52px);
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    .claim-hd {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 28px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--color-border);
+    }
+    .claim-hd-icon {
+      width: 50px; height: 50px;
+      border-radius: 50%;
+      background: var(--color-secondary);
+      color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .claim-hd-icon svg { width: 22px; height: 22px; }
+    .claim-hd h2 {
+      font-size: var(--sz-h3);
+      font-weight: 500;
+      color: var(--color-secondary);
+      line-height: 1.2;
+    }
+    .claim-hd p { font-size: var(--sz-sm); color: var(--color-muted); margin-top: 4px; }
+
+    /* Requirements */
+    .req-box {
+      background: var(--color-light);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      margin-bottom: 24px;
+    }
+    .req-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 17px;
+      font-weight: 500;
+      color: var(--color-secondary);
+      margin-bottom: 14px;
+    }
+    .req-ico {
+      width: 26px; height: 26px;
+      border-radius: 50%;
+      background: var(--color-primary);
+      color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .req-ico svg { width: 14px; height: 14px; }
+    .req-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: var(--sz-sm);
+      color: var(--color-text);
+      padding: 7px 0;
+      border-bottom: 1px solid var(--color-border);
+      line-height: 1.55;
+    }
+    .req-list li:last-child { border-bottom: none; }
+    .req-check {
+      width: 20px; height: 20px;
+      border-radius: 50%;
+      background: rgba(43,128,0,0.1);
+      color: var(--color-cta);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .req-check svg { width: 11px; height: 11px; }
+
+    /* Confirm checkbox */
+    .confirm-wrap { margin-bottom: 24px; }
+    .confirm-lbl {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 16px;
+      border: 2px solid var(--color-border);
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: border-color var(--tr), background var(--tr);
+    }
+    .confirm-lbl:hover { border-color: var(--color-primary); }
+    .confirm-lbl.checked { border-color: var(--color-cta); background: rgba(43,128,0,0.03); }
+    .confirm-input { position: absolute; opacity: 0; width: 0; height: 0; }
+    .confirm-box {
+      width: 22px; height: 22px;
+      border: 2px solid var(--color-border);
+      border-radius: 5px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+      transition: background var(--tr), border-color var(--tr);
+    }
+    .confirm-lbl.checked .confirm-box { background: var(--color-cta); border-color: var(--color-cta); }
+    .confirm-box svg { width: 13px; height: 13px; display: none; color: #fff; }
+    .confirm-lbl.checked .confirm-box svg { display: block; }
+    .confirm-text strong {
+      display: block;
+      font-weight: 500;
+      font-size: var(--sz-sm);
+      color: var(--color-text);
+      margin-bottom: 4px;
+    }
+    .confirm-text small { font-size: var(--sz-xs); color: var(--color-muted); line-height: 1.5; }
+    .confirm-input:focus-visible + .confirm-lbl { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+
+    /* Form */
+    #claim-form {
+      margin-top: 4px;
+      transition: opacity 0.3s ease;
+    }
+    #claim-form.locked { opacity: 0.4; pointer-events: none; }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+    .form-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 18px; }
+    .form-field label {
+      font-size: var(--sz-sm);
+      font-weight: 500;
+      color: var(--color-text);
+    }
+    .form-field input {
+      height: 52px;
+      padding: 0 15px;
+      border: 1.5px solid var(--color-border);
+      border-radius: var(--radius-sm);
+      font-family: var(--font);
+      font-size: var(--sz-sm);
+      color: var(--color-text);
+      background: var(--color-bg);
+      outline: none;
+      transition: border-color var(--tr), box-shadow var(--tr);
+      width: 100%;
+    }
+    .form-field input:focus {
+      border-color: var(--color-primary);
+      box-shadow: 0 0 0 3px rgba(97,56,137,0.14);
+    }
+    .form-field input.err { border-color: #C0392B; }
+    .form-field input.err:focus { box-shadow: 0 0 0 3px rgba(192,57,43,0.12); }
+    .field-err {
+      font-size: var(--sz-xs);
+      color: #C0392B;
+      min-height: 17px;
+    }
+
+    /* Upload zone */
+    .upload-zone {
+      border: 2px dashed var(--color-border);
+      border-radius: var(--radius);
+      padding: 34px 20px;
+      text-align: center;
+      cursor: pointer;
+      background: var(--color-light);
+      transition: border-color var(--tr), background var(--tr);
+    }
+    .upload-zone:hover,
+    .upload-zone.dragover { border-color: var(--color-primary); background: rgba(97,56,137,0.04); }
+    .upload-zone.has-file { border-color: var(--color-cta); background: rgba(43,128,0,0.04); }
+    .upload-zone:focus-visible { outline: 2px solid var(--color-primary); }
+    .upload-zone input[type="file"] { position: absolute; opacity: 0; width: 0; height: 0; }
+    .upload-ico { font-size: 32px; margin-bottom: 10px; }
+    .upload-txt { font-size: var(--sz-sm); color: var(--color-muted); }
+    .upload-link {
+      color: var(--color-primary);
+      font-weight: 500;
+      text-decoration: underline;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-family: var(--font);
+      font-size: var(--sz-sm);
+    }
+    .upload-link:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+    .upload-hint { font-size: var(--sz-xs); color: var(--color-muted); margin-top: 6px; }
+    .upload-name { font-size: var(--sz-sm); color: var(--color-cta); font-weight: 500; margin-top: 8px; display: none; }
+    .upload-zone.has-file .upload-name { display: block; }
+
+    /* Submit */
+    .btn-submit {
+      width: 100%;
+      height: 56px;
+      background: var(--color-cta);
+      color: #fff;
+      font-size: 17px;
+      font-weight: 500;
+      border-radius: var(--radius-btn);
+      border: none;
+      cursor: pointer;
+      margin-top: 24px;
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      transition: transform var(--tr), box-shadow var(--tr), background var(--tr);
+      min-height: 56px;
+    }
+    .btn-submit:hover:not(:disabled) { transform: scale(1.02); box-shadow: 0 8px 28px rgba(43,128,0,0.38); }
+    .btn-submit:disabled { background: #AAA; cursor: not-allowed; }
+    .btn-submit:focus-visible { outline: 3px solid var(--color-cta); outline-offset: 3px; }
+    .spin {
+      width: 18px; height: 18px;
+      border: 2px solid rgba(255,255,255,0.4);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+      display: none;
+    }
+    .btn-submit.loading .spin { display: block; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Success */
+    .form-success {
+      text-align: center;
+      padding: 48px 24px;
+      display: none;
+    }
+    .form-success.show { display: block; animation: fadeUp 0.5s ease; }
+    .success-ico { font-size: 52px; margin-bottom: 18px; }
+    .form-success h3 { font-size: var(--sz-h4); font-weight: 500; color: var(--color-cta); margin-bottom: 12px; }
+    .form-success p { font-size: var(--sz-sm); color: var(--color-muted); max-width: 460px; margin: 0 auto; line-height: 1.7; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px) scale(0.97); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* ============================================================
+       TRUST SECTION
+    ============================================================ */
+    #trust { background: var(--color-bg); padding: 56px 0 48px; }
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+    .trust-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 26px 22px;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius);
+      background: var(--color-surface);
+      transition: box-shadow var(--tr);
+    }
+    .trust-card:hover { box-shadow: var(--shadow); }
+    .trust-ico {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: var(--color-light);
+      border: 1px solid var(--color-border);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      color: var(--color-primary);
+    }
+    .trust-ico svg { width: 20px; height: 20px; }
+    .trust-card h3 { font-size: 17px; font-weight: 500; color: var(--color-secondary); margin-bottom: 7px; }
+    .trust-card p { font-size: var(--sz-sm); color: var(--color-muted); line-height: 1.6; }
+    .terms-p { text-align: center; font-size: var(--sz-sm); }
+    .terms-p a { color: var(--color-primary); text-decoration: underline; transition: opacity var(--tr); }
+    .terms-p a:hover { opacity: 0.7; }
+    .terms-p a:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+
+    /* ============================================================
+       FAQ
+    ============================================================ */
+    #faq { background: var(--color-light); }
+    .faq-list { max-width: 740px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
+    .faq-item {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .faq-item.open { box-shadow: var(--shadow); }
+    .faq-q {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 20px 22px;
+      text-align: left;
+      font-size: var(--sz-sm);
+      font-weight: 500;
+      color: var(--color-secondary);
+      transition: color var(--tr);
+      min-height: 44px;
+    }
+    .faq-q:hover { color: var(--color-primary); }
+    .faq-q:focus-visible { outline: 2px solid var(--color-primary); outline-offset: -2px; }
+    .faq-ico {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      border: 1.5px solid var(--color-border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+      color: var(--color-primary);
+      flex-shrink: 0;
+      transition: transform var(--tr), background var(--tr), border-color var(--tr);
+    }
+    .faq-item.open .faq-ico {
+      transform: rotate(45deg);
+      background: var(--color-primary);
+      border-color: var(--color-primary);
+      color: #fff;
+    }
+    .faq-a {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.36s ease;
+    }
+    .faq-a-inner {
+      padding: 0 22px 20px;
+      font-size: var(--sz-sm);
+      color: var(--color-muted);
+      line-height: 1.72;
+      border-top: 1px solid var(--color-border);
+      padding-top: 16px;
+    }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    #site-footer {
+      background: var(--color-secondary);
+      color: rgba(255,255,255,0.75);
+      padding: 40px 0;
+    }
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+      text-align: center;
+    }
+    .footer-logo { opacity: 0.9; }
+    .footer-logo svg path { fill: #fff !important; }
+    .footer-legal { font-size: var(--sz-xs); line-height: 1.65; max-width: 620px; opacity: 0.65; }
+
+    /* ============================================================
+       RESPONSIVE
+    ============================================================ */
+    @media (max-width: 768px) {
+      section { padding: 60px 0; }
+      .form-row { grid-template-columns: 1fr; }
+      .claim-hd { flex-direction: column; align-items: center; text-align: center; }
+      .hero-stats { max-width: 100%; gap: 10px; }
+      .stat-card { padding: 16px 10px; }
+    }
+    @media (max-width: 480px) {
+      .hero-stats { grid-template-columns: 1fr; max-width: 280px; }
+      .trust-grid { grid-template-columns: 1fr; }
+      .hero-h1 { letter-spacing: -0.01em; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ============================================================
+     HEADER
+============================================================ -->
+<header id="site-header" role="banner">
+  <div class="container header-inner">
+    <a href="#" class="logo-link" aria-label="110% Price Guarantee — Home">
+      <svg width="138" height="36" viewBox="0 0 138 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+        <path d="M53.9996 20.1325L55.8198 20.1424L51.6443 34.893C51.6328 34.9323 51.5261 35.0653 51.4802 35.0653L49.6222 35.0538L47.3966 27.1492L46.1213 22.4813L44.6884 27.7056L42.6203 35.0571H40.6474L36.4801 20.3558C36.4654 20.3032 36.4752 20.1309 36.5392 20.1309H38.2298L40.1879 27.2034L41.6766 32.71L43.2539 26.8784L45.1266 20.1358L47.0978 20.126L49.0412 27.1213L50.5512 32.7494L51.9036 27.6958L53.998 20.1325H53.9996Z" fill="#613889"/>
+        <path d="M92.3489 34.9126C92.362 34.9307 92.3785 35.0653 92.3719 35.062H90.358L86.0101 29.0154L82.6487 29.0236L82.6438 35.0489L81.0238 35.0735C80.991 35.0735 80.8843 35.0489 80.8843 34.9209V20.1522L87.4496 20.1391C88.3457 20.1375 89.1976 20.3853 89.9821 20.8153C91.7827 21.8559 92.3768 23.9749 91.8664 25.8919C91.4035 27.6268 89.9312 28.6953 88.1488 28.953L88.1553 29.0942L92.3522 34.911L92.3489 34.9126ZM90.1233 23.7943C89.9608 23.0213 89.4684 22.4058 88.7479 22.0233C88.2358 21.8362 87.7286 21.7394 87.1837 21.7148L82.6454 21.7181V27.4151L87.1837 27.4249C87.6958 27.4118 88.18 27.3265 88.6658 27.1574C90.0314 26.5255 90.4039 25.1189 90.1233 23.7943Z" fill="#613889"/>
+        <path d="M11.5516 35.0439L9.47371 35.0653L5.13734 29.0268L1.76934 29.0186L1.76278 35.0521L0 35.0554V20.1292L6.53574 20.1342C7.38266 20.1342 8.19019 20.3672 8.94356 20.725C10.8951 21.7624 11.5533 24.0405 10.9328 26.0446C10.6341 27.0129 10.0071 27.7876 9.15201 28.3014C8.55949 28.6575 7.90132 28.8332 7.19227 28.9842L11.55 35.0439H11.5516ZM9.28331 25.1632C9.49504 23.6794 8.95505 22.3992 7.52053 21.8937C7.10856 21.8017 6.6851 21.7443 6.2321 21.7148L1.76606 21.7197V27.4167L6.4783 27.4266L7.44011 27.2821C8.40849 26.9752 9.13231 26.2185 9.28331 25.1632Z" fill="#613889"/>
+        <path d="M112.634 25.9133C113.192 29.3814 112.137 33.117 108.613 34.5171C107.768 34.8142 106.899 35.0505 105.964 35.0521L100.421 35.0636V20.1309L105.862 20.1375C106.848 20.1375 107.791 20.3771 108.701 20.7119C110.925 21.636 112.255 23.5629 112.634 25.9133ZM110.86 26.532C110.622 24.3704 109.547 22.6339 107.364 21.9642C106.758 21.8247 106.172 21.7213 105.557 21.7197L102.174 21.7164V33.4683L105.557 33.4732C106.231 33.4732 106.88 33.3501 107.5 33.1843C110.412 32.2324 111.162 29.2895 110.858 26.532H110.86Z" fill="#613889"/>
+        <path d="M128.693 34.5877C127.138 35.4576 125.095 35.5429 123.357 35.2409C122.26 35.0505 121.258 34.6385 120.412 33.9147C119.329 32.9874 118.953 31.5332 118.945 30.1446L120.754 30.1397C120.805 31.0884 121 32.0994 121.74 32.7543C122.269 33.2221 122.907 33.4995 123.583 33.6472C125.371 34.0362 128.57 33.9098 128.891 31.4659C128.954 30.9915 128.927 30.4745 128.709 30.0527C128.222 29.1139 126.815 28.6658 125.816 28.4376L123.741 27.9633C122.95 27.7827 122.17 27.5201 121.45 27.1393C120.729 26.7586 120.153 26.1923 119.803 25.4652C119.541 24.9219 119.452 24.3081 119.449 23.6876C119.436 21.4686 121.2 20.1949 123.217 19.8946C124.335 19.7271 125.464 19.7665 126.577 19.975C127.232 20.0964 127.861 20.3262 128.424 20.6807C130.208 21.8018 130.587 24.4755 130.237 24.4738L128.785 24.4673C128.716 24.4673 128.611 24.4755 128.606 24.4476L128.566 24.2555C128.343 23.1723 128.135 22.3171 126.968 21.7952C126.644 21.6508 126.292 21.5441 125.965 21.4916C124.75 21.2995 123.088 21.2683 122.065 22.043C121.192 22.7045 121.085 23.9404 121.514 24.8169C122.093 26.0003 124.606 26.4254 125.84 26.6962C127.673 27.0983 130.075 27.7778 130.608 29.8492C131.086 31.7039 130.446 33.6127 128.696 34.5909L128.693 34.5877Z" fill="#613889"/>
+        <path d="M29.0874 27.9255C29.094 27.9452 29.0152 28.0733 28.9053 28.0749L21.3256 28.0831L21.2928 33.2549C21.2928 33.3025 21.37 33.442 21.4028 33.4749H29.8146L29.8195 35.0637H19.53V20.1309L29.7555 20.1276C29.7981 20.1276 29.9147 20.2064 29.918 20.2179L29.8917 21.7181L21.2994 21.7246L21.2945 26.34C21.2945 26.3909 21.4044 26.491 21.4684 26.491L29.0382 26.4943L29.0891 27.9272L29.0874 27.9255Z" fill="#613889"/>
+        <path d="M70.1468 30.7223L63.3632 30.7191L61.6447 35.0571L59.8081 35.0439L65.6988 20.2573C65.7119 20.2244 65.8449 20.1243 65.8777 20.1243L67.7226 20.1325L73.7446 35.0325L71.8948 35.0669L70.1484 30.7223H70.1468ZM69.505 29.1155L66.7181 22.0677L63.9968 29.1303L69.505 29.1171V29.1155Z" fill="#613889"/>
+        <path d="M93.8475 8.70567C92.8595 10.6621 89.5456 10.6982 87.8748 10.0286C86.5634 9.50171 85.8428 8.36263 85.8674 6.9035L87.6942 6.89857C87.7484 7.27115 87.7911 7.60434 87.9388 7.93425C88.4016 8.96992 90.4467 9.07168 91.4151 8.66628C91.9174 8.45619 92.1915 7.99662 92.1915 7.45991C92.1915 6.58836 91.4003 6.27323 90.6355 6.11238L89.004 5.76934C87.5662 5.46734 86.2728 4.74023 86.1202 3.12025C86.0102 1.94506 86.5847 0.902825 87.6778 0.415352C88.8596 -0.113154 90.555 -0.116436 91.7762 0.287329C92.9973 0.691094 93.8508 1.84658 93.8377 3.19903H92.0388C91.9502 2.4309 91.617 1.83345 90.8751 1.65291C90.0347 1.44938 88.4246 1.38537 88.1029 2.38001C87.9683 2.79527 88.0274 3.30244 88.3606 3.58803C88.6232 3.81453 89.0073 4.00656 89.3372 4.07714L90.8554 4.39884C91.855 4.61057 92.9579 4.88303 93.6506 5.74637C94.2792 6.53092 94.2726 7.86039 93.8459 8.70567H93.8475Z" fill="#613889"/>
+        <path d="M55.9346 5.89078L51.0024 5.89571L51.0172 8.49228L56.4286 8.49392L56.4253 10.1845H49.1198L49.1182 0.231506H56.4401L56.4467 1.92043L51.0188 1.92207L51.004 4.27244L55.9362 4.27901L55.9346 5.89078Z" fill="#613889"/>
+        <path d="M79.3415 0.24792L81.2323 0.231506V6.53747C81.229 8.18207 80.4182 9.65434 78.7342 10.1582C77.6525 10.4816 76.5217 10.4914 75.4466 10.1697C73.7938 9.67403 72.896 8.25101 72.896 6.55716V0.234789L74.7802 0.238072L74.7835 6.4751C74.7835 6.77053 74.8328 7.09223 74.9017 7.34992C75.248 8.64164 76.6776 8.95021 77.8511 8.66626C78.9032 8.41186 79.3365 7.52226 79.3431 6.4751V0.24792H79.3415Z" fill="#613889"/>
+        <path d="M40.782 10.1648L38.8896 10.1763L38.8863 1.93194L35.7021 1.91224L35.7054 0.23153L43.9662 0.229889L43.9728 1.91881L40.7853 1.92373L40.782 10.1648Z" fill="#613889"/>
+        <path d="M63.6899 8.48244L68.4218 8.49886L68.412 10.1829H61.9238C61.868 10.1845 61.7991 10.0581 61.7991 9.9941V0.236444L63.6882 0.234802V8.48244H63.6899Z" fill="#613889"/>
+        <path d="M135.453 24.0898C134.195 24.1111 133.246 23.1624 133.208 21.9659C133.165 20.6545 134.186 19.6254 135.496 19.6697C136.679 19.7107 137.584 20.6167 137.627 21.8001C137.669 22.9835 136.753 24.0684 135.453 24.0898ZM135.455 23.6138C136.417 23.5875 137.093 22.8719 137.124 21.9626C137.146 21.3586 136.904 20.8006 136.414 20.4624C135.703 19.9717 134.731 20.057 134.15 20.6972C133.61 21.2913 133.569 22.1596 133.97 22.8424C134.29 23.3331 134.802 23.6253 135.455 23.6138Z" fill="#613889"/>
+        <path d="M135.905 22.9556C135.752 22.9047 135.862 22.2022 135.66 22.194L135.091 22.1743L135.081 22.9917L134.549 22.9671V20.7218L135.841 20.7497C136.031 20.7546 136.289 21.0074 136.343 21.1649C136.415 21.375 136.302 21.7131 136.151 21.892C136.19 21.9971 136.3 22.2515 136.312 22.3697L136.371 22.9917C136.246 22.995 136.013 22.9917 135.903 22.9556H135.905ZM135.621 21.7033C135.701 21.7 135.846 21.5112 135.829 21.4357C135.816 21.375 135.721 21.2076 135.658 21.2043L135.089 21.1797V21.723L135.619 21.7016L135.621 21.7033Z" fill="#613889"/>
+      </svg>
+    </a>
+    <nav class="lang-nav" aria-label="Language selector">
+      <div class="lang-switcher" role="group" aria-label="Select language">
+        <button class="lang-btn active" data-lang="en" aria-pressed="true" aria-label="English">EN</button>
+        <span class="lang-div" aria-hidden="true">|</span>
+        <button class="lang-btn" data-lang="es" aria-pressed="false" aria-label="Español">ES</button>
+        <span class="lang-div" aria-hidden="true">|</span>
+        <button class="lang-btn" data-lang="fr" aria-pressed="false" aria-label="Français">FR</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<!-- ============================================================
+     HERO
+============================================================ -->
+<section id="hero" aria-label="Price guarantee overview">
+  <div class="hero-decor" aria-hidden="true">
+    <div class="hc hc1"></div>
+    <div class="hc hc2"></div>
+    <div class="hc hc3"></div>
+    <div class="hc hc4"></div>
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+  </div>
+  <div class="container hero-inner">
+
+    <div class="hero-pill reveal">
+      <span class="pill-dot" aria-hidden="true">
+        <svg viewBox="0 0 12 12" fill="none" width="12" height="12"><path d="M2 6l3 3 5-5" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <span data-i18n="badge_refund_value">110%</span>&nbsp;<span data-i18n="page_title">Price Guarantee</span>
+    </div>
+
+    <h1 class="hero-h1 reveal d1" data-i18n-html="hero_headline_html">
+      Found a <span class="accent">Lower Price</span> Elsewhere?
+    </h1>
+    <p class="hero-sub reveal d2" data-i18n="hero_subheadline">No Problem!</p>
+    <p class="hero-body reveal d3" data-i18n="hero_body">
+      Get 110% of the difference back with our industry-leading price guarantee. Submit your claim and we'll refund the difference plus an additional 10%.
+    </p>
+
+    <a href="#claim" class="btn-cta reveal d4" data-i18n="cta_btn">
+      Submit Your Claim
+      <svg viewBox="0 0 20 20" fill="none" width="18" height="18" aria-hidden="true"><path d="M4 10h12M10 4l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+
+    <div class="hero-stats reveal d4" role="list" aria-label="Guarantee highlights">
+      <div class="stat-card" role="listitem">
+        <div class="stat-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#7FCC40" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        </div>
+        <div class="stat-val" data-i18n="badge_refund_value">110%</div>
+        <div class="stat-lbl" data-i18n="badge_refund">Refund Guarantee</div>
+      </div>
+      <div class="stat-card" role="listitem">
+        <div class="stat-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#C49FE0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        </div>
+        <div class="stat-val" data-i18n="badge_response_value">24hrs</div>
+        <div class="stat-lbl" data-i18n="badge_response">Quick Response</div>
+      </div>
+      <div class="stat-card" role="listitem">
+        <div class="stat-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#FFD700" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <div class="stat-val" data-i18n="badge_rating_value">5-Star</div>
+        <div class="stat-lbl" data-i18n="badge_rating">Rated Service</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================================================
+     HOW IT WORKS
+============================================================ -->
+<section id="how-it-works" aria-labelledby="steps-heading">
+  <div class="container">
+    <div class="section-head reveal">
+      <h2 id="steps-heading" data-i18n-html="steps_title_html">
+        How Our <span class="accent">Price Guarantee</span> Works
+      </h2>
+      <p data-i18n="steps_subtitle">Simple, fast, and completely secure. Get your money back in just a few steps.</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card reveal d1">
+        <div class="step-num">1</div>
+        <h3 data-i18n="step1_title">Complete Your Booking</h3>
+        <p data-i18n="step1_body">Start by booking your hotel stay with us. Make sure to select a REFUNDABLE RATE to be eligible for our Price Guarantee.</p>
+      </div>
+      <div class="step-card reveal d2">
+        <div class="step-num">2</div>
+        <h3 data-i18n="step2_title">Find a Lower Price</h3>
+        <p data-i18n="step2_body">Discover a better deal elsewhere within 24 hours of making your reservation on a public, open site.</p>
+      </div>
+      <div class="step-card reveal d3">
+        <div class="step-num">3</div>
+        <h3 data-i18n="step3_title">Get 110% Back</h3>
+        <p data-i18n="step3_body">Once your claim is verified, you'll receive the difference plus 10% extra — credited back to your original payment method.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CLAIM FORM
+============================================================ -->
+<section id="claim" aria-labelledby="claim-heading">
+  <div class="container">
+    <div class="claim-box reveal">
+
+      <!-- Header -->
+      <div class="claim-hd">
+        <div class="claim-hd-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div>
+          <h2 id="claim-heading" data-i18n="cta_title">Ready to Claim Your Refund?</h2>
+          <p data-i18n="cta_subtitle">Confirm your booking status to proceed</p>
+        </div>
+      </div>
+
+      <!-- Requirements -->
+      <div class="req-box" role="region" aria-labelledby="req-heading">
+        <div class="req-title">
+          <div class="req-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 2v11h3v9l7-12h-4l4-8z"/></svg>
+          </div>
+          <span id="req-heading" data-i18n="requirements_title">Important Requirements</span>
+        </div>
+        <ul class="req-list">
+          <li>
+            <span class="req-check" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span data-i18n="req1">Complete your booking on our website before submitting a claim.</span>
+          </li>
+          <li>
+            <span class="req-check" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span data-i18n="req2">The lower price must be found on a public, non-password protected website.</span>
+          </li>
+          <li>
+            <span class="req-check" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span data-i18n="req3">For Non-Refundable rates: Wait for our response before booking elsewhere.</span>
+          </li>
+          <li>
+            <span class="req-check" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span data-i18n="req4">Only accommodations in the hotel section are covered by this guarantee.</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Confirm checkbox -->
+      <div class="confirm-wrap">
+        <input type="checkbox" class="confirm-input sr-only" id="booking-confirm" aria-describedby="confirm-note">
+        <label class="confirm-lbl" for="booking-confirm">
+          <span class="confirm-box" aria-hidden="true">
+            <svg viewBox="0 0 13 13" fill="none"><path d="M2 6.5l3.5 3.5 5.5-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <span class="confirm-text">
+            <strong data-i18n="checkbox_label">I confirm that I have completed my booking on your website</strong>
+            <small id="confirm-note" data-i18n="checkbox_note">By checking this box, you confirm that you've already made a reservation with us and are now claiming a price difference refund.</small>
+          </span>
+        </label>
+        <p id="confirm-err" class="field-err" role="alert" aria-live="polite"></p>
+      </div>
+
+      <!-- Claim Form -->
+      <form id="claim-form" class="locked" novalidate aria-label="Price guarantee claim form">
+
+        <div class="form-row">
+          <div class="form-field">
+            <label for="f-name" data-i18n="form_name">Full Name</label>
+            <input type="text" id="f-name" name="name" autocomplete="name"
+                   placeholder="Enter your full name" data-ph="form_name_ph"
+                   aria-required="true" aria-describedby="err-name">
+            <p id="err-name" class="field-err" role="alert" aria-live="polite"></p>
+          </div>
+          <div class="form-field">
+            <label for="f-email" data-i18n="form_email">Email Address</label>
+            <input type="email" id="f-email" name="email" autocomplete="email"
+                   placeholder="your@email.com" data-ph="form_email_ph"
+                   aria-required="true" aria-describedby="err-email">
+            <p id="err-email" class="field-err" role="alert" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-field">
+            <label for="f-date" data-i18n="form_date">Purchase Date</label>
+            <input type="date" id="f-date" name="date"
+                   aria-required="true" aria-describedby="err-date">
+            <p id="err-date" class="field-err" role="alert" aria-live="polite"></p>
+          </div>
+          <div class="form-field">
+            <label for="f-retailer" data-i18n="form_retailer">Retailer / Website</label>
+            <input type="text" id="f-retailer" name="retailer"
+                   placeholder="e.g. Expedia, Hotels.com" data-ph="form_retailer_ph"
+                   aria-required="true" aria-describedby="err-retailer">
+            <p id="err-retailer" class="field-err" role="alert" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-field">
+            <label for="f-price" data-i18n="form_price">Price Paid ($)</label>
+            <input type="number" id="f-price" name="price_paid"
+                   min="0" step="0.01" placeholder="0.00" data-ph="form_price_ph"
+                   aria-required="true" aria-describedby="err-price">
+            <p id="err-price" class="field-err" role="alert" aria-live="polite"></p>
+          </div>
+          <div class="form-field">
+            <label for="f-lower" data-i18n="form_lower">Lower Price Found ($)</label>
+            <input type="number" id="f-lower" name="lower_price"
+                   min="0" step="0.01" placeholder="0.00" data-ph="form_lower_ph"
+                   aria-required="true" aria-describedby="err-lower">
+            <p id="err-lower" class="field-err" role="alert" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <!-- File upload -->
+        <div class="form-field">
+          <label data-i18n="form_proof">Proof of Lower Price</label>
+          <div class="upload-zone" id="upload-zone" role="button" tabindex="0"
+               aria-label="File upload area — drag and drop or click to browse"
+               aria-describedby="err-proof upload-hint-txt">
+            <input type="file" id="f-proof" name="proof"
+                   accept=".jpg,.jpeg,.png,.pdf" aria-hidden="true" tabindex="-1">
+            <div class="upload-ico" aria-hidden="true">📎</div>
+            <p class="upload-txt">
+              <span data-i18n="form_proof_drag">Drag &amp; drop your file here, or</span>&nbsp;<button type="button" class="upload-link" data-i18n="form_proof_browse">browse</button>
+            </p>
+            <p id="upload-hint-txt" class="upload-hint" data-i18n="form_proof_hint">JPG, PNG or PDF — max 5 MB</p>
+            <p class="upload-name" id="upload-name" aria-live="polite"></p>
+          </div>
+          <p id="err-proof" class="field-err" role="alert" aria-live="polite"></p>
+        </div>
+
+        <button type="submit" class="btn-submit" id="submit-btn">
+          <span class="spin" aria-hidden="true"></span>
+          <span class="btn-lbl" data-i18n="form_submit">Submit My Claim</span>
+        </button>
+
+      </form>
+
+      <!-- Success state -->
+      <div id="form-success" class="form-success" role="alert" aria-live="polite">
+        <div class="success-ico" aria-hidden="true">✅</div>
+        <h3 data-i18n="form_success_title">Claim Submitted Successfully!</h3>
+        <p data-i18n="form_success_body">Thank you! We've received your claim and will review it within 24 hours. A confirmation will be sent to your email.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     TRUST SECTION
+============================================================ -->
+<section id="trust" aria-label="Trust and security">
+  <div class="container">
+    <div class="trust-grid">
+      <div class="trust-card reveal d1">
+        <div class="trust-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div>
+          <h3 data-i18n="trust1_title">Secure &amp; Private</h3>
+          <p data-i18n="trust1_body">Your information is encrypted and used solely for processing your claim. We never share your data with third parties.</p>
+        </div>
+      </div>
+      <div class="trust-card reveal d2">
+        <div class="trust-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        </div>
+        <div>
+          <h3 data-i18n="trust2_title">Verified Process</h3>
+          <p data-i18n="trust2_body">Our price guarantee has been trusted by thousands of customers. Fast processing with 24-hour response time.</p>
+        </div>
+      </div>
+    </div>
+    <p class="terms-p reveal">
+      <a href="#" data-i18n="terms_link">See Terms and Conditions here</a>
+    </p>
+  </div>
+</section>
+
+<!-- ============================================================
+     FAQ
+============================================================ -->
+<section id="faq" aria-labelledby="faq-heading">
+  <div class="container">
+    <div class="section-head reveal">
+      <h2 id="faq-heading" data-i18n="faq_title">Frequently Asked Questions</h2>
+    </div>
+    <div class="faq-list" role="list">
+
+      <div class="faq-item reveal d1" role="listitem">
+        <button class="faq-q" aria-expanded="false" aria-controls="faq-a1">
+          <span data-i18n="faq1_q">How long do I have to submit a price guarantee claim?</span>
+          <span class="faq-ico" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-a" id="faq-a1" role="region">
+          <div class="faq-a-inner">
+            <p data-i18n="faq1_a">You have 24 hours from the time of your original booking to find and submit a lower price. Claims submitted after 24 hours will not be eligible.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item reveal d2" role="listitem">
+        <button class="faq-q" aria-expanded="false" aria-controls="faq-a2">
+          <span data-i18n="faq2_q">What types of rates are eligible for the price guarantee?</span>
+          <span class="faq-ico" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-a" id="faq-a2" role="region">
+          <div class="faq-a-inner">
+            <p data-i18n="faq2_a">REFUNDABLE rates are fully eligible. For non-refundable rates, coverage applies only to the price difference — please wait for our response before making any new booking elsewhere.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item reveal d3" role="listitem">
+        <button class="faq-q" aria-expanded="false" aria-controls="faq-a3">
+          <span data-i18n="faq3_q">What proof do I need to provide?</span>
+          <span class="faq-ico" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-a" id="faq-a3" role="region">
+          <div class="faq-a-inner">
+            <p data-i18n="faq3_a">Provide a screenshot or URL clearly showing the lower price on a public, non-password-protected website. The lower price must be for the identical hotel, dates, and room type.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item reveal d4" role="listitem">
+        <button class="faq-q" aria-expanded="false" aria-controls="faq-a4">
+          <span data-i18n="faq4_q">How and when will I receive my refund?</span>
+          <span class="faq-ico" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-a" id="faq-a4" role="region">
+          <div class="faq-a-inner">
+            <p data-i18n="faq4_a">Approved claims are credited to your original payment method within 5–7 business days. You will receive an email confirmation once the refund has been processed.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FOOTER
+============================================================ -->
+<footer id="site-footer" role="contentinfo">
+  <div class="container footer-inner">
+    <a href="#" class="footer-logo logo-link" aria-label="Home">
+      <svg width="138" height="36" viewBox="0 0 138 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+        <path d="M53.9996 20.1325L55.8198 20.1424L51.6443 34.893C51.6328 34.9323 51.5261 35.0653 51.4802 35.0653L49.6222 35.0538L47.3966 27.1492L46.1213 22.4813L44.6884 27.7056L42.6203 35.0571H40.6474L36.4801 20.3558C36.4654 20.3032 36.4752 20.1309 36.5392 20.1309H38.2298L40.1879 27.2034L41.6766 32.71L43.2539 26.8784L45.1266 20.1358L47.0978 20.126L49.0412 27.1213L50.5512 32.7494L51.9036 27.6958L53.998 20.1325H53.9996Z" fill="#fff"/>
+        <path d="M92.3489 34.9126C92.362 34.9307 92.3785 35.0653 92.3719 35.062H90.358L86.0101 29.0154L82.6487 29.0236L82.6438 35.0489L81.0238 35.0735C80.991 35.0735 80.8843 35.0489 80.8843 34.9209V20.1522L87.4496 20.1391C88.3457 20.1375 89.1976 20.3853 89.9821 20.8153C91.7827 21.8559 92.3768 23.9749 91.8664 25.8919C91.4035 27.6268 89.9312 28.6953 88.1488 28.953L88.1553 29.0942L92.3522 34.911L92.3489 34.9126ZM90.1233 23.7943C89.9608 23.0213 89.4684 22.4058 88.7479 22.0233C88.2358 21.8362 87.7286 21.7394 87.1837 21.7148L82.6454 21.7181V27.4151L87.1837 27.4249C87.6958 27.4118 88.18 27.3265 88.6658 27.1574C90.0314 26.5255 90.4039 25.1189 90.1233 23.7943Z" fill="#fff"/>
+        <path d="M11.5516 35.0439L9.47371 35.0653L5.13734 29.0268L1.76934 29.0186L1.76278 35.0521L0 35.0554V20.1292L6.53574 20.1342C7.38266 20.1342 8.19019 20.3672 8.94356 20.725C10.8951 21.7624 11.5533 24.0405 10.9328 26.0446C10.6341 27.0129 10.0071 27.7876 9.15201 28.3014C8.55949 28.6575 7.90132 28.8332 7.19227 28.9842L11.55 35.0439H11.5516ZM9.28331 25.1632C9.49504 23.6794 8.95505 22.3992 7.52053 21.8937C7.10856 21.8017 6.6851 21.7443 6.2321 21.7148L1.76606 21.7197V27.4167L6.4783 27.4266L7.44011 27.2821C8.40849 26.9752 9.13231 26.2185 9.28331 25.1632Z" fill="#fff"/>
+        <path d="M112.634 25.9133C113.192 29.3814 112.137 33.117 108.613 34.5171C107.768 34.8142 106.899 35.0505 105.964 35.0521L100.421 35.0636V20.1309L105.862 20.1375C106.848 20.1375 107.791 20.3771 108.701 20.7119C110.925 21.636 112.255 23.5629 112.634 25.9133ZM110.86 26.532C110.622 24.3704 109.547 22.6339 107.364 21.9642C106.758 21.8247 106.172 21.7213 105.557 21.7197L102.174 21.7164V33.4683L105.557 33.4732C106.231 33.4732 106.88 33.3501 107.5 33.1843C110.412 32.2324 111.162 29.2895 110.858 26.532H110.86Z" fill="#fff"/>
+        <path d="M128.693 34.5877C127.138 35.4576 125.095 35.5429 123.357 35.2409C122.26 35.0505 121.258 34.6385 120.412 33.9147C119.329 32.9874 118.953 31.5332 118.945 30.1446L120.754 30.1397C120.805 31.0884 121 32.0994 121.74 32.7543C122.269 33.2221 122.907 33.4995 123.583 33.6472C125.371 34.0362 128.57 33.9098 128.891 31.4659C128.954 30.9915 128.927 30.4745 128.709 30.0527C128.222 29.1139 126.815 28.6658 125.816 28.4376L123.741 27.9633C122.95 27.7827 122.17 27.5201 121.45 27.1393C120.729 26.7586 120.153 26.1923 119.803 25.4652C119.541 24.9219 119.452 24.3081 119.449 23.6876C119.436 21.4686 121.2 20.1949 123.217 19.8946C124.335 19.7271 125.464 19.7665 126.577 19.975C127.232 20.0964 127.861 20.3262 128.424 20.6807C130.208 21.8018 130.587 24.4755 130.237 24.4738L128.785 24.4673C128.716 24.4673 128.611 24.4755 128.606 24.4476L128.566 24.2555C128.343 23.1723 128.135 22.3171 126.968 21.7952C126.644 21.6508 126.292 21.5441 125.965 21.4916C124.75 21.2995 123.088 21.2683 122.065 22.043C121.192 22.7045 121.085 23.9404 121.514 24.8169C122.093 26.0003 124.606 26.4254 125.84 26.6962C127.673 27.0983 130.075 27.7778 130.608 29.8492C131.086 31.7039 130.446 33.6127 128.696 34.5909L128.693 34.5877Z" fill="#fff"/>
+        <path d="M29.0874 27.9255C29.094 27.9452 29.0152 28.0733 28.9053 28.0749L21.3256 28.0831L21.2928 33.2549C21.2928 33.3025 21.37 33.442 21.4028 33.4749H29.8146L29.8195 35.0637H19.53V20.1309L29.7555 20.1276C29.7981 20.1276 29.9147 20.2064 29.918 20.2179L29.8917 21.7181L21.2994 21.7246L21.2945 26.34C21.2945 26.3909 21.4044 26.491 21.4684 26.491L29.0382 26.4943L29.0891 27.9272L29.0874 27.9255Z" fill="#fff"/>
+        <path d="M70.1468 30.7223L63.3632 30.7191L61.6447 35.0571L59.8081 35.0439L65.6988 20.2573C65.7119 20.2244 65.8449 20.1243 65.8777 20.1243L67.7226 20.1325L73.7446 35.0325L71.8948 35.0669L70.1484 30.7223H70.1468ZM69.505 29.1155L66.7181 22.0677L63.9968 29.1303L69.505 29.1171V29.1155Z" fill="#fff"/>
+        <path d="M93.8475 8.70567C92.8595 10.6621 89.5456 10.6982 87.8748 10.0286C86.5634 9.50171 85.8428 8.36263 85.8674 6.9035L87.6942 6.89857C87.7484 7.27115 87.7911 7.60434 87.9388 7.93425C88.4016 8.96992 90.4467 9.07168 91.4151 8.66628C91.9174 8.45619 92.1915 7.99662 92.1915 7.45991C92.1915 6.58836 91.4003 6.27323 90.6355 6.11238L89.004 5.76934C87.5662 5.46734 86.2728 4.74023 86.1202 3.12025C86.0102 1.94506 86.5847 0.902825 87.6778 0.415352C88.8596 -0.113154 90.555 -0.116436 91.7762 0.287329C92.9973 0.691094 93.8508 1.84658 93.8377 3.19903H92.0388C91.9502 2.4309 91.617 1.83345 90.8751 1.65291C90.0347 1.44938 88.4246 1.38537 88.1029 2.38001C87.9683 2.79527 88.0274 3.30244 88.3606 3.58803C88.6232 3.81453 89.0073 4.00656 89.3372 4.07714L90.8554 4.39884C91.855 4.61057 92.9579 4.88303 93.6506 5.74637C94.2792 6.53092 94.2726 7.86039 93.8459 8.70567H93.8475Z" fill="#fff"/>
+        <path d="M55.9346 5.89078L51.0024 5.89571L51.0172 8.49228L56.4286 8.49392L56.4253 10.1845H49.1198L49.1182 0.231506H56.4401L56.4467 1.92043L51.0188 1.92207L51.004 4.27244L55.9362 4.27901L55.9346 5.89078Z" fill="#fff"/>
+        <path d="M79.3415 0.24792L81.2323 0.231506V6.53747C81.229 8.18207 80.4182 9.65434 78.7342 10.1582C77.6525 10.4816 76.5217 10.4914 75.4466 10.1697C73.7938 9.67403 72.896 8.25101 72.896 6.55716V0.234789L74.7802 0.238072L74.7835 6.4751C74.7835 6.77053 74.8328 7.09223 74.9017 7.34992C75.248 8.64164 76.6776 8.95021 77.8511 8.66626C78.9032 8.41186 79.3365 7.52226 79.3431 6.4751V0.24792H79.3415Z" fill="#fff"/>
+        <path d="M40.782 10.1648L38.8896 10.1763L38.8863 1.93194L35.7021 1.91224L35.7054 0.23153L43.9662 0.229889L43.9728 1.91881L40.7853 1.92373L40.782 10.1648Z" fill="#fff"/>
+        <path d="M63.6899 8.48244L68.4218 8.49886L68.412 10.1829H61.9238C61.868 10.1845 61.7991 10.0581 61.7991 9.9941V0.236444L63.6882 0.234802V8.48244H63.6899Z" fill="#fff"/>
+        <path d="M135.453 24.0898C134.195 24.1111 133.246 23.1624 133.208 21.9659C133.165 20.6545 134.186 19.6254 135.496 19.6697C136.679 19.7107 137.584 20.6167 137.627 21.8001C137.669 22.9835 136.753 24.0684 135.453 24.0898ZM135.455 23.6138C136.417 23.5875 137.093 22.8719 137.124 21.9626C137.146 21.3586 136.904 20.8006 136.414 20.4624C135.703 19.9717 134.731 20.057 134.15 20.6972C133.61 21.2913 133.569 22.1596 133.97 22.8424C134.29 23.3331 134.802 23.6253 135.455 23.6138Z" fill="#fff"/>
+        <path d="M135.905 22.9556C135.752 22.9047 135.862 22.2022 135.66 22.194L135.091 22.1743L135.081 22.9917L134.549 22.9671V20.7218L135.841 20.7497C136.031 20.7546 136.289 21.0074 136.343 21.1649C136.415 21.375 136.302 21.7131 136.151 21.892C136.19 21.9971 136.3 22.2515 136.312 22.3697L136.371 22.9917C136.246 22.995 136.013 22.9917 135.903 22.9556H135.905ZM135.621 21.7033C135.701 21.7 135.846 21.5112 135.829 21.4357C135.816 21.375 135.721 21.2076 135.658 21.2043L135.089 21.1797V21.723L135.619 21.7016L135.621 21.7033Z" fill="#fff"/>
+      </svg>
+    </a>
+    <p class="footer-legal" data-i18n="footer_legal">
+      © 2025 All rights reserved. Price guarantee terms and conditions apply. Refund of 110% (the difference plus an additional 10%) is subject to verification and eligibility criteria.
+    </p>
+  </div>
+</footer>
+
+<!-- ============================================================
+     JAVASCRIPT — i18n + Interactions
+============================================================ -->
+<script>
+(function () {
+  'use strict';
+
+  /* ----------------------------------------------------------
+     TRANSLATIONS
+  ---------------------------------------------------------- */
+  const T = {
+    en: {
+      page_title:         '110% Price Guarantee',
+      hero_headline_html: 'Found a <span class="accent">Lower Price</span> Elsewhere?',
+      hero_subheadline:   'No Problem!',
+      hero_body:          'Get 110% of the difference back with our industry-leading price guarantee. Submit your claim and we\'ll refund the difference plus an additional 10%.',
+      cta_btn:            'Submit Your Claim',
+      badge_refund:       'Refund Guarantee',
+      badge_refund_value: '110%',
+      badge_response:     'Quick Response',
+      badge_response_value:'24hrs',
+      badge_rating:       'Rated Service',
+      badge_rating_value: '5-Star',
+      steps_title_html:   'How Our <span class="accent">Price Guarantee</span> Works',
+      steps_subtitle:     'Simple, fast, and completely secure. Get your money back in just a few steps.',
+      step1_title:        'Complete Your Booking',
+      step1_body:         'Start by booking your hotel stay with us. Make sure to select a REFUNDABLE RATE to be eligible for our Price Guarantee. This ensures that if you find a lower price later, your booking can be adjusted seamlessly.',
+      step2_title:        'Find a Lower Price',
+      step2_body:         'Discover a better deal elsewhere within 24 hours of making your reservation. The lower price must be for the exact same hotel on a public, open site (not password-protected and not requiring login into a program like Expedia One Key or Booking Genius).',
+      step3_title:        'Get 110% Back',
+      step3_body:         'Once your claim is verified and meets all necessary criteria, you\'ll receive the difference plus 10% extra. We will process your refund and credit it back to your original payment method, ensuring a fast and secure reimbursement.',
+      cta_title:          'Ready to Claim Your Refund?',
+      cta_subtitle:       'Confirm your booking status to proceed',
+      requirements_title: 'Important Requirements',
+      req1: 'Complete your booking on our website before submitting a claim.',
+      req2: 'The lower price must be found on a public, non-password protected website.',
+      req3: 'For Non-Refundable rates: Wait for our response before booking elsewhere, as the guarantee covers only the price difference—not two bookings.',
+      req4: 'Only accommodations in the hotel section are covered by this guarantee.',
+      checkbox_label:     'I confirm that I have completed my booking on your website',
+      checkbox_note:      'By checking this box, you confirm that you\'ve already made a reservation with us and are now claiming a price difference refund.',
+      trust1_title:       'Secure & Private',
+      trust1_body:        'Your information is encrypted and used solely for processing your claim. We never share your data with third parties.',
+      trust2_title:       'Verified Process',
+      trust2_body:        'Our price guarantee has been trusted by thousands of customers. Fast processing with 24-hour response time.',
+      terms_link:         'See Terms and Conditions here',
+      form_name:          'Full Name',
+      form_name_ph:       'Enter your full name',
+      form_email:         'Email Address',
+      form_email_ph:      'your@email.com',
+      form_date:          'Purchase Date',
+      form_retailer:      'Retailer / Website',
+      form_retailer_ph:   'e.g. Expedia, Hotels.com',
+      form_price:         'Price Paid ($)',
+      form_price_ph:      '0.00',
+      form_lower:         'Lower Price Found ($)',
+      form_lower_ph:      '0.00',
+      form_proof:         'Proof of Lower Price',
+      form_proof_drag:    'Drag & drop your file here, or',
+      form_proof_browse:  'browse',
+      form_proof_hint:    'JPG, PNG or PDF — max 5 MB',
+      form_submit:        'Submit My Claim',
+      form_loading:       'Processing…',
+      form_success_title: 'Claim Submitted Successfully!',
+      form_success_body:  'Thank you! We\'ve received your claim and will review it within 24 hours. A confirmation will be sent to your email.',
+      form_err_req:       'This field is required.',
+      form_err_email:     'Please enter a valid email address.',
+      form_err_file:      'Please upload proof of the lower price.',
+      form_err_checkbox:  'Please confirm your booking before submitting.',
+      faq_title:          'Frequently Asked Questions',
+      faq1_q: 'How long do I have to submit a price guarantee claim?',
+      faq1_a: 'You have 24 hours from the time of your original booking to find and submit a lower price. Claims submitted after 24 hours will not be eligible.',
+      faq2_q: 'What types of rates are eligible for the price guarantee?',
+      faq2_a: 'REFUNDABLE rates are fully eligible. For non-refundable rates, coverage applies only to the price difference — please wait for our response before making any new booking elsewhere.',
+      faq3_q: 'What proof do I need to provide?',
+      faq3_a: 'Provide a screenshot or URL clearly showing the lower price on a public, non-password-protected website. The lower price must be for the identical hotel, dates, and room type.',
+      faq4_q: 'How and when will I receive my refund?',
+      faq4_a: 'Approved claims are credited to your original payment method within 5–7 business days. You will receive an email confirmation once the refund has been processed.',
+      footer_legal: '© 2025 All rights reserved. Price guarantee terms and conditions apply. Refund of 110% (the difference plus an additional 10%) is subject to verification and eligibility criteria.',
+    },
+
+    es: {
+      page_title:         'Garantía de Precio 110%',
+      hero_headline_html: '¿Encontraste un <span class="accent">Precio Más Bajo</span> en Otro Lado?',
+      hero_subheadline:   '¡No Hay Problema!',
+      hero_body:          'Recibe el 110% de la diferencia con nuestra garantía de precio líder en la industria. Envía tu reclamo y te reembolsaremos la diferencia más un 10% adicional.',
+      cta_btn:            'Enviar mi Reclamo',
+      badge_refund:       'Garantía de Reembolso',
+      badge_refund_value: '110%',
+      badge_response:     'Respuesta Rápida',
+      badge_response_value:'24hrs',
+      badge_rating:       'Servicio Calificado',
+      badge_rating_value: '5 Estrellas',
+      steps_title_html:   'Cómo Funciona Nuestra <span class="accent">Garantía de Precio</span>',
+      steps_subtitle:     'Simple, rápido y completamente seguro. Recupera tu dinero en solo unos pasos.',
+      step1_title:        'Completa tu Reserva',
+      step1_body:         'Comienza reservando tu estancia en el hotel con nosotros. Asegúrate de seleccionar una TARIFA REEMBOLSABLE para ser elegible para nuestra Garantía de Precio.',
+      step2_title:        'Encuentra un Precio Más Bajo',
+      step2_body:         'Descubre una mejor oferta en otro lugar dentro de las 24 horas posteriores a tu reserva. El precio más bajo debe ser para el mismo hotel exacto en un sitio público y abierto.',
+      step3_title:        'Recibe el 110% de Vuelta',
+      step3_body:         'Una vez que tu solicitud sea verificada y cumpla con todos los criterios necesarios, recibirás la diferencia más un 10% adicional.',
+      cta_title:          '¿Listo para Reclamar tu Reembolso?',
+      cta_subtitle:       'Confirma el estado de tu reserva para continuar',
+      requirements_title: 'Requisitos Importantes',
+      req1: 'Completa tu reserva en nuestro sitio web antes de enviar un reclamo.',
+      req2: 'El precio más bajo debe encontrarse en un sitio web público, sin protección de contraseña.',
+      req3: 'Para tarifas No Reembolsables: Espera nuestra respuesta antes de reservar en otro lugar, ya que la garantía cubre solo la diferencia de precio, no dos reservas.',
+      req4: 'Solo los alojamientos en la sección de hoteles están cubiertos por esta garantía.',
+      checkbox_label:     'Confirmo que he completado mi reserva en su sitio web',
+      checkbox_note:      'Al marcar esta casilla, confirmas que ya has hecho una reserva con nosotros y ahora estás reclamando un reembolso por diferencia de precio.',
+      trust1_title:       'Seguro y Privado',
+      trust1_body:        'Tu información está encriptada y se usa únicamente para procesar tu reclamo. Nunca compartimos tus datos con terceros.',
+      trust2_title:       'Proceso Verificado',
+      trust2_body:        'Nuestra garantía de precio ha sido confiada por miles de clientes. Procesamiento rápido con tiempo de respuesta de 24 horas.',
+      terms_link:         'Ver Términos y Condiciones aquí',
+      form_name:          'Nombre Completo',
+      form_name_ph:       'Ingresa tu nombre completo',
+      form_email:         'Correo Electrónico',
+      form_email_ph:      'tu@correo.com',
+      form_date:          'Fecha de Compra',
+      form_retailer:      'Vendedor / Sitio Web',
+      form_retailer_ph:   'ej. Expedia, Hotels.com',
+      form_price:         'Precio Pagado ($)',
+      form_price_ph:      '0.00',
+      form_lower:         'Precio Más Bajo Encontrado ($)',
+      form_lower_ph:      '0.00',
+      form_proof:         'Prueba del Precio Más Bajo',
+      form_proof_drag:    'Arrastra y suelta tu archivo aquí, o',
+      form_proof_browse:  'explorar',
+      form_proof_hint:    'JPG, PNG o PDF — máx. 5 MB',
+      form_submit:        'Enviar mi Reclamo',
+      form_loading:       'Procesando…',
+      form_success_title: '¡Reclamo Enviado!',
+      form_success_body:  '¡Gracias! Hemos recibido tu reclamo y lo revisaremos dentro de las próximas 24 horas. Se enviará una confirmación a tu correo electrónico.',
+      form_err_req:       'Este campo es obligatorio.',
+      form_err_email:     'Por favor ingresa un correo electrónico válido.',
+      form_err_file:      'Por favor sube la prueba del precio más bajo.',
+      form_err_checkbox:  'Por favor confirma tu reserva antes de enviar.',
+      faq_title:          'Preguntas Frecuentes',
+      faq1_q: '¿Cuánto tiempo tengo para presentar una reclamación de garantía de precio?',
+      faq1_a: 'Tienes 24 horas desde el momento de tu reserva original para encontrar y presentar un precio más bajo. No se aceptarán reclamaciones después de 24 horas.',
+      faq2_q: '¿Qué tipos de tarifas son elegibles para la garantía de precio?',
+      faq2_a: 'Las tarifas REEMBOLSABLES son completamente elegibles. Para tarifas no reembolsables, la cobertura solo aplica a la diferencia de precio.',
+      faq3_q: '¿Qué prueba necesito proporcionar?',
+      faq3_a: 'Proporciona una captura de pantalla o URL que muestre claramente el precio más bajo en un sitio web público y sin contraseña.',
+      faq4_q: '¿Cómo y cuándo recibiré mi reembolso?',
+      faq4_a: 'Los reclamos aprobados se acreditan al método de pago original en un plazo de 5 a 7 días hábiles. Recibirás una confirmación por correo electrónico una vez procesado el reembolso.',
+      footer_legal: '© 2025 Todos los derechos reservados. Se aplican términos y condiciones de la garantía de precio. El reembolso del 110% está sujeto a verificación.',
+    },
+
+    fr: {
+      page_title:         'Garantie de prix à 110 %',
+      hero_headline_html: 'Vous avez trouvé un <span class="accent">prix plus bas</span> ailleurs?',
+      hero_subheadline:   'Aucun problème!',
+      hero_body:          'Récupérez 110 % de la différence avec notre garantie de prix de premier plan dans l\'industrie. Soumettez votre réclamation et nous rembourserons la différence plus 10 % supplémentaires.',
+      cta_btn:            'Soumettre ma réclamation',
+      badge_refund:       'Garantie de remboursement',
+      badge_refund_value: '110 %',
+      badge_response:     'Réponse rapide',
+      badge_response_value:'24 h',
+      badge_rating:       'Service évalué',
+      badge_rating_value: '5 étoiles',
+      steps_title_html:   'Comment fonctionne notre <span class="accent">garantie de prix</span>',
+      steps_subtitle:     'Simple, rapide et complètement sécurisé. Récupérez votre argent en quelques étapes seulement.',
+      step1_title:        'Complétez votre réservation',
+      step1_body:         'Commencez par réserver votre séjour d\'hôtel avec nous. Assurez-vous de sélectionner un TARIF REMBOURSABLE pour être admissible à notre garantie de prix.',
+      step2_title:        'Trouvez un prix inférieur',
+      step2_body:         'Découvrez une meilleure offre ailleurs dans les 24 heures suivant votre réservation. Le prix inférieur doit être pour exactement le même hôtel sur un site public et ouvert.',
+      step3_title:        'Récupérez 110 %',
+      step3_body:         'Une fois votre réclamation vérifiée et conforme à tous les critères nécessaires, vous recevrez la différence plus 10 % supplémentaires.',
+      cta_title:          'Prêt(e) à réclamer votre remboursement?',
+      cta_subtitle:       'Confirmez le statut de votre réservation pour continuer',
+      requirements_title: 'Exigences importantes',
+      req1: 'Complétez votre réservation sur notre site web avant de soumettre une réclamation.',
+      req2: 'Le prix inférieur doit être trouvé sur un site web public, non protégé par mot de passe.',
+      req3: 'Pour les tarifs non remboursables : Attendez notre réponse avant de réserver ailleurs, car la garantie couvre uniquement la différence de prix — et non deux réservations.',
+      req4: 'Cette garantie est valide uniquement pour les hôtels répertoriés dans la section hôtels.',
+      checkbox_label:     'Je confirme avoir complété ma réservation sur votre site web',
+      checkbox_note:      'En cochant cette case, vous confirmez avoir déjà effectué une réservation avec nous et réclamer maintenant un remboursement de différence de prix.',
+      trust1_title:       'Traitement sécurisé',
+      trust1_body:        'Vos informations sont chiffrées et utilisées uniquement pour traiter votre réclamation. Nous ne partageons jamais vos données avec des tiers.',
+      trust2_title:       'Garantie certifiée',
+      trust2_body:        'En soumettant une réclamation, vous acceptez nos modalités et conditions. Toutes les demandes sont examinées dans les 24 heures.',
+      terms_link:         'Voir les modalités et conditions',
+      form_name:          'Nom complet',
+      form_name_ph:       'Entrez votre nom complet',
+      form_email:         'Adresse courriel',
+      form_email_ph:      'votre@courriel.com',
+      form_date:          'Date d\'achat',
+      form_retailer:      'Détaillant / Site web',
+      form_retailer_ph:   'ex. Expedia, Hotels.com',
+      form_price:         'Prix payé ($)',
+      form_price_ph:      '0,00',
+      form_lower:         'Prix inférieur trouvé ($)',
+      form_lower_ph:      '0,00',
+      form_proof:         'Preuve du prix inférieur',
+      form_proof_drag:    'Glissez-déposez votre fichier ici, ou',
+      form_proof_browse:  'parcourir',
+      form_proof_hint:    'JPG, PNG ou PDF — max 5 Mo',
+      form_submit:        'Soumettre ma réclamation',
+      form_loading:       'Traitement en cours…',
+      form_success_title: 'Réclamation soumise!',
+      form_success_body:  'Merci! Nous avons reçu votre réclamation et l\'examinerons dans les 24 heures. Une confirmation sera envoyée à votre adresse courriel.',
+      form_err_req:       'Ce champ est obligatoire.',
+      form_err_email:     'Veuillez entrer une adresse courriel valide.',
+      form_err_file:      'Veuillez téléverser une preuve du prix inférieur.',
+      form_err_checkbox:  'Veuillez confirmer votre réservation avant de soumettre.',
+      faq_title:          'Foire aux questions',
+      faq1_q: 'Combien de temps ai-je pour soumettre une réclamation de garantie de prix?',
+      faq1_a: 'Vous avez 24 heures à partir de votre réservation originale pour trouver et soumettre un prix inférieur. Les réclamations soumises après 24 heures ne seront pas admissibles.',
+      faq2_q: 'Quels types de tarifs sont admissibles à la garantie de prix?',
+      faq2_a: 'Les tarifs REMBOURSABLES sont entièrement admissibles. Pour les tarifs non remboursables, la couverture s\'applique uniquement à la différence de prix.',
+      faq3_q: 'Quelle preuve dois-je fournir?',
+      faq3_a: 'Fournissez une capture d\'écran ou une URL montrant clairement le prix inférieur sur un site web public non protégé par mot de passe.',
+      faq4_q: 'Comment et quand vais-je recevoir mon remboursement?',
+      faq4_a: 'Les réclamations approuvées sont créditées sur le mode de paiement original dans un délai de 5 à 7 jours ouvrables. Vous recevrez une confirmation par courriel une fois le remboursement traité.',
+      footer_legal: '© 2025 Tous droits réservés. Les modalités et conditions de la garantie de prix s\'appliquent. Le remboursement de 110 % est sujet à vérification.',
+    }
+  };
+
+  /* ----------------------------------------------------------
+     LANGUAGE SYSTEM
+  ---------------------------------------------------------- */
+  let lang = localStorage.getItem('pg-lang') || 'en';
+  if (!T[lang]) lang = 'en';
+
+  function applyLang(code) {
+    lang = code;
+    localStorage.setItem('pg-lang', code);
+    document.documentElement.lang = code === 'fr' ? 'fr-CA' : code;
+
+    const dict = T[code];
+
+    // page title
+    document.title = dict.page_title || document.title;
+
+    // data-i18n (text content)
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      if (dict[key] !== undefined) el.textContent = dict[key];
+    });
+
+    // data-i18n-html (innerHTML — only for trusted static keys)
+    document.querySelectorAll('[data-i18n-html]').forEach(el => {
+      const key = el.getAttribute('data-i18n-html');
+      if (dict[key] !== undefined) el.innerHTML = dict[key];
+    });
+
+    // placeholders
+    document.querySelectorAll('[data-ph]').forEach(el => {
+      const key = el.getAttribute('data-ph');
+      if (dict[key] !== undefined) el.placeholder = dict[key];
+    });
+
+    // lang buttons
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      const active = btn.dataset.lang === code;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-pressed', String(active));
+    });
+
+    // fade transition
+    document.body.style.opacity = '0.92';
+    requestAnimationFrame(() => {
+      document.body.style.transition = 'opacity 0.18s ease';
+      document.body.style.opacity = '1';
+      setTimeout(() => { document.body.style.transition = ''; }, 200);
+    });
+  }
+
+  // Language button clicks
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.addEventListener('click', () => applyLang(btn.dataset.lang));
+  });
+
+  // Apply on load
+  applyLang(lang);
+
+  /* ----------------------------------------------------------
+     SCROLL HEADER
+  ---------------------------------------------------------- */
+  const header = document.getElementById('site-header');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 20);
+  }, { passive: true });
+
+  /* ----------------------------------------------------------
+     INTERSECTION OBSERVER — scroll reveal
+  ---------------------------------------------------------- */
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        revealObserver.unobserve(entry.target);
+
+        // pulse step numbers
+        const num = entry.target.querySelector('.step-num');
+        if (num) {
+          setTimeout(() => {
+            num.classList.add('pulse');
+            num.addEventListener('animationend', () => num.classList.remove('pulse'), { once: true });
+          }, 200);
+        }
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+  /* ----------------------------------------------------------
+     FAQ ACCORDION
+  ---------------------------------------------------------- */
+  document.querySelectorAll('.faq-q').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.closest('.faq-item');
+      const answer = item.querySelector('.faq-a');
+      const inner = item.querySelector('.faq-a-inner');
+      const isOpen = item.classList.contains('open');
+
+      // Close all others
+      document.querySelectorAll('.faq-item.open').forEach(openItem => {
+        if (openItem !== item) {
+          openItem.classList.remove('open');
+          openItem.querySelector('.faq-a').style.maxHeight = '0';
+          openItem.querySelector('.faq-q').setAttribute('aria-expanded', 'false');
+        }
+      });
+
+      // Toggle this
+      item.classList.toggle('open', !isOpen);
+      btn.setAttribute('aria-expanded', String(!isOpen));
+      answer.style.maxHeight = isOpen ? '0' : inner.scrollHeight + 32 + 'px';
+    });
+  });
+
+  /* ----------------------------------------------------------
+     CONFIRM CHECKBOX → UNLOCK FORM
+  ---------------------------------------------------------- */
+  const confirmInput = document.getElementById('booking-confirm');
+  const confirmLbl   = document.querySelector('.confirm-lbl');
+  const claimForm    = document.getElementById('claim-form');
+
+  confirmInput.addEventListener('change', () => {
+    const checked = confirmInput.checked;
+    confirmLbl.classList.toggle('checked', checked);
+    claimForm.classList.toggle('locked', !checked);
+    if (checked) {
+      document.getElementById('confirm-err').textContent = '';
+    }
+  });
+
+  /* ----------------------------------------------------------
+     FILE UPLOAD — drag & drop
+  ---------------------------------------------------------- */
+  const uploadZone = document.getElementById('upload-zone');
+  const fileInput  = document.getElementById('f-proof');
+  const uploadName = document.getElementById('upload-name');
+  const browsBtn   = uploadZone.querySelector('.upload-link');
+
+  function setFile(file) {
+    if (!file) return;
+    const maxMB = 5;
+    if (file.size > maxMB * 1024 * 1024) {
+      document.getElementById('err-proof').textContent = `File too large — max ${maxMB} MB.`;
+      return;
+    }
+    document.getElementById('err-proof').textContent = '';
+    uploadZone.classList.add('has-file');
+    uploadName.textContent = '✓ ' + file.name;
+  }
+
+  browsBtn.addEventListener('click', (e) => { e.stopPropagation(); fileInput.click(); });
+  uploadZone.addEventListener('click', () => fileInput.click());
+  uploadZone.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fileInput.click(); } });
+  fileInput.addEventListener('change', () => { if (fileInput.files[0]) setFile(fileInput.files[0]); });
+
+  uploadZone.addEventListener('dragover', e => { e.preventDefault(); uploadZone.classList.add('dragover'); });
+  uploadZone.addEventListener('dragleave', () => uploadZone.classList.remove('dragover'));
+  uploadZone.addEventListener('drop', e => {
+    e.preventDefault();
+    uploadZone.classList.remove('dragover');
+    const file = e.dataTransfer.files[0];
+    if (file) {
+      // transfer to input
+      const dt = new DataTransfer();
+      dt.items.add(file);
+      fileInput.files = dt.files;
+      setFile(file);
+    }
+  });
+
+  /* ----------------------------------------------------------
+     FORM VALIDATION & SUBMISSION
+  ---------------------------------------------------------- */
+  const form      = document.getElementById('claim-form');
+  const submitBtn = document.getElementById('submit-btn');
+  const success   = document.getElementById('form-success');
+
+  function showErr(id, msg) {
+    const el = document.getElementById(id);
+    if (el) el.textContent = msg;
+  }
+  function clearErr(id) { showErr(id, ''); }
+
+  function validateEmail(v) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+  }
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+
+    // Check confirm first
+    if (!confirmInput.checked) {
+      document.getElementById('confirm-err').textContent = T[lang].form_err_checkbox;
+      confirmInput.focus();
+      return;
+    }
+
+    let valid = true;
+    const dict = T[lang];
+
+    // Name
+    const name = document.getElementById('f-name');
+    if (!name.value.trim()) {
+      showErr('err-name', dict.form_err_req);
+      name.classList.add('err');
+      valid = false;
+    } else { clearErr('err-name'); name.classList.remove('err'); }
+
+    // Email
+    const email = document.getElementById('f-email');
+    if (!email.value.trim()) {
+      showErr('err-email', dict.form_err_req);
+      email.classList.add('err');
+      valid = false;
+    } else if (!validateEmail(email.value.trim())) {
+      showErr('err-email', dict.form_err_email);
+      email.classList.add('err');
+      valid = false;
+    } else { clearErr('err-email'); email.classList.remove('err'); }
+
+    // Date
+    const date = document.getElementById('f-date');
+    if (!date.value) {
+      showErr('err-date', dict.form_err_req);
+      date.classList.add('err');
+      valid = false;
+    } else { clearErr('err-date'); date.classList.remove('err'); }
+
+    // Retailer
+    const retailer = document.getElementById('f-retailer');
+    if (!retailer.value.trim()) {
+      showErr('err-retailer', dict.form_err_req);
+      retailer.classList.add('err');
+      valid = false;
+    } else { clearErr('err-retailer'); retailer.classList.remove('err'); }
+
+    // Price
+    const price = document.getElementById('f-price');
+    if (!price.value || parseFloat(price.value) <= 0) {
+      showErr('err-price', dict.form_err_req);
+      price.classList.add('err');
+      valid = false;
+    } else { clearErr('err-price'); price.classList.remove('err'); }
+
+    // Lower price
+    const lower = document.getElementById('f-lower');
+    if (!lower.value || parseFloat(lower.value) <= 0) {
+      showErr('err-lower', dict.form_err_req);
+      lower.classList.add('err');
+      valid = false;
+    } else { clearErr('err-lower'); lower.classList.remove('err'); }
+
+    // File
+    if (!fileInput.files || !fileInput.files[0]) {
+      showErr('err-proof', dict.form_err_file);
+      valid = false;
+    } else { clearErr('err-proof'); }
+
+    if (!valid) {
+      // Focus first error
+      const firstErr = form.querySelector('input.err');
+      if (firstErr) firstErr.focus();
+      return;
+    }
+
+    // Submit — loading state
+    submitBtn.disabled = true;
+    submitBtn.classList.add('loading');
+    submitBtn.querySelector('.btn-lbl').textContent = dict.form_loading;
+
+    setTimeout(() => {
+      form.style.display = 'none';
+      success.classList.add('show');
+      success.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, 1800);
+  });
+
+  // Live validation clear on input
+  ['f-name','f-email','f-date','f-retailer','f-price','f-lower'].forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener('input', () => {
+      el.classList.remove('err');
+      const errId = 'err-' + id.replace('f-','');
+      clearErr(errId);
+    });
+    // Focus micro-animation via CSS (box-shadow transition already handles this)
+  });
+
+})();
+</script>
+
+</body>
+</html>
